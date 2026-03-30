@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Future of Space Exploration 2026-2050 - An interactive presentation covering orbital habitats, Mars colonization, asteroid mining, deep space observatories, and interstellar probes.">
+    <title>The Future of Space Exploration 2026-2050</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            color: #e0e0f0;
+            background: #050510;
+            overflow-x: hidden;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4a6cf7, #a855f7, #06b6d4);
+            z-index: 1000;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* ===== STAR FIELD ===== */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .stars .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--min-o); }
+            50% { opacity: var(--max-o); }
+        }
+
+        /* ===== NAVIGATION DOTS ===== */
+        #nav-dots {
+            position: fixed;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 100;
+        }
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-dot:hover { border-color: #a855f7; transform: scale(1.3); }
+        .nav-dot.active {
+            background: #a855f7;
+            border-color: #a855f7;
+            box-shadow: 0 0 10px rgba(168,85,247,0.6);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        .nav-dot .tooltip {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10,10,30,0.9);
+            color: #e0e0f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        .nav-dot:hover .tooltip { opacity: 1; }
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 10px rgba(168,85,247,0.4); }
+            50% { box-shadow: 0 0 20px rgba(168,85,247,0.8); }
+        }
+
+        /* ===== SLIDE BASE ===== */
+        .slide {
+            min-height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            z-index: 1;
+        }
+        .slide-inner {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* ===== SLIDE GRADIENTS ===== */
+        #slide-0 { background: linear-gradient(135deg, #050510, #0a0a2e, #0d0d3d); }
+        #slide-1 { background: linear-gradient(135deg, #0a0a2e, #1a1a4e, #0d0d3d); }
+        #slide-2 { background: linear-gradient(135deg, #2d1117, #4a1a2e, #1a0a15); }
+        #slide-3 { background: linear-gradient(135deg, #1a1a2e, #2e2a1a, #1a1a2e); }
+        #slide-4 { background: linear-gradient(135deg, #0a0a3d, #1a0a4d, #0d0d2e); }
+        #slide-5 { background: linear-gradient(135deg, #0a1a2e, #0a2a3e, #0a0a2e); }
+        #slide-6 { background: linear-gradient(135deg, #0a0a20, #151535, #0a0a20); }
+        #slide-7 { background: linear-gradient(135deg, #0d0d2a, #1a1040, #0a0a25); }
+
+        /* ===== TYPOGRAPHY ===== */
+        .slide-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #a0c4ff, #c0a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            position: relative;
+        }
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #a855f7, transparent);
+            border-radius: 2px;
+        }
+        .glow-text {
+            filter: drop-shadow(0 0 12px rgba(168,85,247,0.4));
+        }
+        .slide-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #b0b0d0;
+            margin-bottom: 20px;
+        }
+
+        /* ===== IMAGE CONTAINER ===== */
+        .image-container {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(168,85,247,0.2);
+            box-shadow: 0 0 30px rgba(100,100,255,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        .image-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(168,85,247,0.15);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: glow-border 4s ease-in-out infinite;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(168,85,247,0.3);
+        }
+        @keyframes glow-border {
+            0%, 100% { box-shadow: 0 0 8px rgba(100,100,255,0.1); }
+            50% { box-shadow: 0 0 15px rgba(100,100,255,0.3); }
+        }
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #a0c4ff;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: #8888aa;
+            margin-top: 4px;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid rgba(168,85,247,0.3);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 14px;
+            padding-left: 16px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #a855f7;
+            box-shadow: 0 0 8px rgba(168,85,247,0.5);
+        }
+        .timeline-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: #a855f7;
+            font-weight: 700;
+        }
+        .timeline-text {
+            font-size: 0.9rem;
+            color: #b0b0d0;
+        }
+
+        /* ===== FADE-IN ANIMATION ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== TITLE SLIDE ===== */
+        .title-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .title-slide .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4a6cf7, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            animation: title-glow 3s ease-in-out infinite;
+        }
+        @keyframes title-glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(168,85,247,0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(168,85,247,0.6)); }
+        }
+        .title-slide .subtitle {
+            font-size: 1.4rem;
+            color: #8888bb;
+            margin-bottom: 40px;
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #6666aa;
+            font-size: 0.8rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        .scroll-hint svg { width: 24px; height: 24px; }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== CHART SLIDE ===== */
+        .chart-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .chart-wrapper {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(168,85,247,0.15);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        .chart-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #a0c4ff;
+        }
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 8px;
+            height: 300px;
+            padding: 0 10px;
+            border-bottom: 2px solid rgba(168,85,247,0.3);
+            position: relative;
+        }
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            max-width: 70px;
+        }
+        .bar {
+            width: 100%;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 1s ease, opacity 1s ease;
+            cursor: pointer;
+        }
+        .bar:hover { filter: brightness(1.3); }
+        .bar-label {
+            font-size: 0.7rem;
+            color: #8888aa;
+            margin-top: 8px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        .bar-value {
+            font-size: 0.65rem;
+            color: #a0c4ff;
+            margin-bottom: 4px;
+            font-family: 'Orbitron', sans-serif;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .bar-group:hover .bar-value { opacity: 1; }
+        .y-axis-label {
+            position: absolute;
+            left: -10px;
+            bottom: 50%;
+            transform: rotate(-90deg) translateX(50%);
+            font-size: 0.75rem;
+            color: #8888aa;
+            white-space: nowrap;
+        }
+
+        /* ===== PORTFOLIO SLIDE ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .portfolio-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(168,85,247,0.15);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 25px rgba(168,85,247,0.25);
+        }
+        .portfolio-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            color: #a0c4ff;
+            margin-bottom: 8px;
+        }
+        .portfolio-card p {
+            font-size: 0.85rem;
+            color: #9999bb;
+            line-height: 1.5;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .slide { padding: 40px 20px; }
+            .slide-inner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .slide-title { font-size: 1.6rem; }
+            .title-slide .main-title { font-size: 2rem; }
+            .title-slide .subtitle { font-size: 1rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .stat-value { font-size: 1rem; }
+            #nav-dots { right: 10px; gap: 10px; }
+            .nav-dot { width: 10px; height: 10px; }
+            .bar-chart { height: 200px; gap: 4px; }
+            .bar-label { font-size: 0.55rem; }
+            .portfolio-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .slide { padding: 30px 16px; }
+            .slide-title { font-size: 1.3rem; }
+            .title-slide .main-title { font-size: 1.5rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .bar-chart { height: 160px; }
+        }
+        @media (min-width: 1024px) {
+            .slide-inner { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Star Field -->
+<div class="stars" id="star-field"></div>
+
+<!-- Navigation Dots -->
+<nav id="nav-dots">
+    <div class="nav-dot active" data-slide="0"><span class="tooltip">Introduction</span></div>
+    <div class="nav-dot" data-slide="1"><span class="tooltip">Orbital Habitats</span></div>
+    <div class="nav-dot" data-slide="2"><span class="tooltip">Mars Colonization</span></div>
+    <div class="nav-dot" data-slide="3"><span class="tooltip">Asteroid Mining</span></div>
+    <div class="nav-dot" data-slide="4"><span class="tooltip">Deep Space Observatories</span></div>
+    <div class="nav-dot" data-slide="5"><span class="tooltip">Interstellar Probes</span></div>
+    <div class="nav-dot" data-slide="6"><span class="tooltip">Industry Revenue</span></div>
+    <div class="nav-dot" data-slide="7"><span class="tooltip">Portfolio Report</span></div>
+</nav>
+
+<!-- ===== SLIDE 0: TITLE ===== -->
+<section class="slide" id="slide-0">
+    <div class="title-slide">
+        <h1 class="main-title glow-text">The Future of Space Exploration</h1>
+        <p class="subtitle">2026 &mdash; 2050: Humanity's Next Giant Leaps</p>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+            <div class="stat-card" style="min-width:140px;">
+                <div class="stat-value">$1.8T</div>
+                <div class="stat-label">Projected Market by 2040</div>
+            </div>
+            <div class="stat-card" style="min-width:140px;">
+                <div class="stat-value">2035</div>
+                <div class="stat-label">First Humans on Mars</div>
+            </div>
+            <div class="stat-card" style="min-width:140px;">
+                <div class="stat-value">100+</div>
+                <div class="stat-label">Active Space Companies</div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+</section>
+
+<!-- ===== SLIDE 1: ORBITAL HABITATS ===== -->
+<section class="slide" id="slide-1">
+    <div class="slide-inner">
+        <div class="image-container fade-in">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+                <defs>
+                    <radialGradient id="earth1" cx="80%" cy="70%" r="40%">
+                        <stop offset="0%" stop-color="#4a90d9"/>
+                        <stop offset="50%" stop-color="#2e6bb0"/>
+                        <stop offset="100%" stop-color="#1a3a6e"/>
+                    </radialGradient>
+                    <radialGradient id="sun1" cx="20%" cy="20%" r="60%">
+                        <stop offset="0%" stop-color="#fff8e0"/>
+                        <stop offset="100%" stop-color="#ffa500" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="metal1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#c0c0d0"/>
+                        <stop offset="50%" stop-color="#8888aa"/>
+                        <stop offset="100%" stop-color="#6060880"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="400" fill="#080818"/>
+                <!-- Stars -->
+                <circle cx="50" cy="30" r="1" fill="#fff" opacity="0.8"/>
+                <circle cx="150" cy="80" r="1.2" fill="#fff" opacity="0.6"/>
+                <circle cx="250" cy="20" r="0.8" fill="#fff" opacity="0.9"/>
+                <circle cx="400" cy="50" r="1" fill="#fff" opacity="0.7"/>
+                <circle cx="520" cy="90" r="1.5" fill="#fff" opacity="0.5"/>
+                <circle cx="80" cy="180" r="0.8" fill="#fff" opacity="0.6"/>
+                <circle cx="550" cy="200" r="1" fill="#fff" opacity="0.8"/>
+                <circle cx="30" cy="350" r="1.2" fill="#fff" opacity="0.4"/>
+                <circle cx="480" cy="320" r="0.8" fill="#fff" opacity="0.7"/>
+                <circle cx="200" cy="370" r="1" fill="#fff" opacity="0.5"/>
+                <!-- Earth partial -->
+                <circle cx="520" cy="350" r="120" fill="url(#earth1)"/>
+                <ellipse cx="500" cy="330" rx="40" ry="15" fill="#3a8040" opacity="0.4"/>
+                <ellipse cx="540" cy="300" rx="25" ry="10" fill="#3a8040" opacity="0.3"/>
+                <!-- Atmosphere glow -->
+                <circle cx="520" cy="350" r="124" fill="none" stroke="#6ab4ff" stroke-width="3" opacity="0.3"/>
+                <!-- Sun glow -->
+                <circle cx="50" cy="50" r="80" fill="url(#sun1)" opacity="0.3"/>
+                <!-- Station central hub -->
+                <rect x="230" y="170" width="140" height="50" rx="8" fill="#8888aa" stroke="#aaaacc" stroke-width="1"/>
+                <rect x="260" y="160" width="80" height="70" rx="5" fill="#9999bb" stroke="#bbbbdd" stroke-width="1"/>
+                <!-- Rotating rings -->
+                <ellipse cx="300" cy="195" rx="130" ry="35" fill="none" stroke="#aaaacc" stroke-width="3" opacity="0.7"/>
+                <ellipse cx="300" cy="195" rx="130" ry="35" fill="none" stroke="#ccccee" stroke-width="1" stroke-dasharray="8 4"/>
+                <!-- Ring habitat modules -->
+                <rect x="165" cy="185" width="16" height="20" rx="3" fill="#7a7a9a" transform="translate(0,-10)"/>
+                <rect x="420" cy="185" width="16" height="20" rx="3" fill="#7a7a9a" transform="translate(0,-10)"/>
+                <!-- Solar panels -->
+                <rect x="120" y="180" width="45" height="25" rx="2" fill="#2244aa" stroke="#4466cc" stroke-width="1" opacity="0.9"/>
+                <rect x="120" y="180" width="45" height="25" rx="2" fill="none" stroke="#6688ee" stroke-width="0.5"/>
+                <line x1="132" y1="180" x2="132" y2="205" stroke="#4466cc" stroke-width="0.5"/>
+                <line x1="143" y1="180" x2="143" y2="205" stroke="#4466cc" stroke-width="0.5"/>
+                <line x1="153" y1="180" x2="153" y2="205" stroke="#4466cc" stroke-width="0.5"/>
+                <rect x="435" y="180" width="45" height="25" rx="2" fill="#2244aa" stroke="#4466cc" stroke-width="1" opacity="0.9"/>
+                <line x1="447" y1="180" x2="447" y2="205" stroke="#4466cc" stroke-width="0.5"/>
+                <line x1="458" y1="180" x2="458" y2="205" stroke="#4466cc" stroke-width="0.5"/>
+                <line x1="468" y1="180" x2="468" y2="205" stroke="#4466cc" stroke-width="0.5"/>
+                <!-- Solar panel arms -->
+                <line x1="165" y1="193" x2="230" y2="193" stroke="#aaaacc" stroke-width="2"/>
+                <line x1="370" y1="193" x2="435" y2="193" stroke="#aaaacc" stroke-width="2"/>
+                <!-- Docking ports -->
+                <rect x="290" y="230" width="20" height="15" rx="2" fill="#777799"/>
+                <rect x="290" y="145" width="20" height="15" rx="2" fill="#777799"/>
+                <!-- Lights -->
+                <circle cx="280" cy="175" r="2" fill="#ff4444" opacity="0.8"/>
+                <circle cx="320" cy="175" r="2" fill="#44ff44" opacity="0.8"/>
+                <circle cx="300" cy="240" r="2" fill="#ff4444" opacity="0.8"/>
+                <!-- Label -->
+                <text x="300" y="290" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8888bb" opacity="0.6">Next-Gen Orbital Habitat — Concept 2030</text>
+            </svg>
+        </div>
+        <div class="fade-in" style="animation-delay:0.2s">
+            <h2 class="slide-title glow-text">Next-Gen Orbital Habitats</h2>
+            <p class="slide-desc">Commercial space stations are set to replace the aging ISS by the early 2030s. Companies like Axiom Space, Orbital Reef (Blue Origin/Sierra Space), and Vast are developing modular habitats that will serve as research labs, manufacturing hubs, and even tourist destinations in low Earth orbit.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">$180B</div>
+                    <div class="stat-label">Orbital economy by 2035</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4+</div>
+                    <div class="stat-label">Commercial stations planned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">400 km</div>
+                    <div class="stat-label">Typical LEO altitude</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">Crew capacity per station</div>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-text">Axiom Station Module 1 operational on ISS</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2030</div>
+                    <div class="timeline-text">ISS deorbited; commercial stations fully operational</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2035</div>
+                    <div class="timeline-text">First orbital manufacturing facility producing semiconductors</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2040</div>
+                    <div class="timeline-text">Rotating habitats with artificial gravity under construction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 2: MARS COLONIZATION ===== -->
+<section class="slide" id="slide-2">
+    <div class="slide-inner">
+        <div class="image-container fade-in">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+                <defs>
+                    <linearGradient id="mars-sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4a2020"/>
+                        <stop offset="60%" stop-color="#8b4513"/>
+                        <stop offset="100%" stop-color="#c4713a"/>
+                    </linearGradient>
+                    <radialGradient id="dome-g" cx="50%" cy="30%" r="60%">
+                        <stop offset="0%" stop-color="rgba(150,200,255,0.2)"/>
+                        <stop offset="100%" stop-color="rgba(80,120,200,0.05)"/>
+                    </radialGradient>
+                </defs>
+                <rect width="600" height="400" fill="url(#mars-sky)"/>
+                <!-- Stars in sky -->
+                <circle cx="100" cy="40" r="1" fill="#fff" opacity="0.5"/>
+                <circle cx="250" cy="25" r="1.2" fill="#fff" opacity="0.4"/>
+                <circle cx="450" cy="55" r="0.8" fill="#fff" opacity="0.6"/>
+                <circle cx="530" cy="30" r="1" fill="#fff" opacity="0.3"/>
+                <!-- Mars terrain -->
+                <path d="M0 280 Q100 260 200 275 Q300 250 400 270 Q500 255 600 280 L600 400 L0 400Z" fill="#a0522d"/>
+                <path d="M0 300 Q150 285 300 295 Q450 280 600 300 L600 400 L0 400Z" fill="#8b4513"/>
+                <path d="M0 340 Q200 330 400 340 Q500 335 600 340 L600 400 L0 400Z" fill="#704020"/>
+                <!-- Mountains -->
+                <polygon points="0,280 80,200 160,280" fill="#7a3a1a" opacity="0.6"/>
+                <polygon points="400,270 500,180 600,270" fill="#7a3a1a" opacity="0.5"/>
+                <!-- Main biodome -->
+                <ellipse cx="300" cy="275" rx="90" ry="65" fill="url(#dome-g)" stroke="#8ab4f8" stroke-width="1.5" opacity="0.8"/>
+                <ellipse cx="300" cy="275" rx="90" ry="65" fill="none" stroke="#8ab4f8" stroke-width="0.5" stroke-dasharray="4 3" opacity="0.4"/>
+                <!-- Dome structure lines -->
+                <path d="M210,275 Q300,210 390,275" fill="none" stroke="#8ab4f8" stroke-width="0.5" opacity="0.4"/>
+                <line x1="300" y1="210" x2="300" y2="275" stroke="#8ab4f8" stroke-width="0.5" opacity="0.3"/>
+                <!-- Buildings inside dome -->
+                <rect x="260" y="250" width="25" height="25" rx="2" fill="#556680" opacity="0.7"/>
+                <rect x="290" y="245" width="20" height="30" rx="2" fill="#667790" opacity="0.7"/>
+                <rect x="315" y="252" width="22" height="23" rx="2" fill="#556680" opacity="0.7"/>
+                <!-- Green areas -->
+                <ellipse cx="280" cy="270" rx="15" ry="5" fill="#3a8040" opacity="0.5"/>
+                <ellipse cx="330" cy="268" rx="12" ry="4" fill="#3a8040" opacity="0.4"/>
+                <!-- Smaller dome -->
+                <ellipse cx="150" cy="290" rx="45" ry="30" fill="url(#dome-g)" stroke="#8ab4f8" stroke-width="1" opacity="0.6"/>
+                <!-- Solar farm -->
+                <g transform="translate(430,285)">
+                    <rect x="0" y="0" width="18" height="10" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5" transform="rotate(-15)"/>
+                    <rect x="25" y="2" width="18" height="10" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5" transform="rotate(-15)"/>
+                    <rect x="50" y="4" width="18" height="10" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5" transform="rotate(-15)"/>
+                    <rect x="0" y="18" width="18" height="10" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5" transform="rotate(-15)"/>
+                    <rect x="25" y="20" width="18" height="10" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5" transform="rotate(-15)"/>
+                    <rect x="50" y="22" width="18" height="10" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5" transform="rotate(-15)"/>
+                </g>
+                <!-- Rover -->
+                <g transform="translate(200,310)">
+                    <rect x="0" y="0" width="30" height="12" rx="3" fill="#888899"/>
+                    <circle cx="5" cy="14" r="4" fill="#555566" stroke="#777788" stroke-width="1"/>
+                    <circle cx="25" cy="14" r="4" fill="#555566" stroke="#777788" stroke-width="1"/>
+                    <rect x="8" y="-5" width="14" height="6" rx="2" fill="#6a6a7a"/>
+                </g>
+                <!-- Connecting tubes -->
+                <line x1="195" y1="290" x2="210" y2="280" stroke="#8888aa" stroke-width="3" opacity="0.5"/>
+                <!-- Sun -->
+                <circle cx="500" cy="80" r="20" fill="#ffd080" opacity="0.6"/>
+                <circle cx="500" cy="80" r="25" fill="#ffd080" opacity="0.15"/>
+                <!-- Label -->
+                <text x="300" y="385" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c4713a" opacity="0.6">Mars Colony — Concept Settlement 2035</text>
+            </svg>
+        </div>
+        <div class="fade-in">
+            <h2 class="slide-title glow-text">Mars Colonization</h2>
+            <p class="slide-desc">The race to Mars is accelerating. SpaceX's Starship is designed to deliver 100+ tons to the Martian surface, while NASA's Artemis program builds the deep-space infrastructure needed for crewed Mars missions. The first human landing is projected around 2035, with permanent settlements following in the 2040s.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">$1.2T</div>
+                    <div class="stat-label">Projected investment by 2045</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">~7 mo</div>
+                    <div class="stat-label">Transit time to Mars</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2035</div>
+                    <div class="stat-label">Target first crewed landing</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1M+</div>
+                    <div class="stat-label">SpaceX colony goal by 2050</div>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2028</div>
+                    <div class="timeline-text">Uncrewed Starship cargo missions to Mars begin</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2035</div>
+                    <div class="timeline-text">First humans land on Mars (NASA/SpaceX joint mission)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2040</div>
+                    <div class="timeline-text">Permanent research base with ISRU propellant production</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2050</div>
+                    <div class="timeline-text">Self-sustaining colony with 1,000+ residents</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 3: ASTEROID MINING ===== -->
+<section class="slide" id="slide-3">
+    <div class="slide-inner">
+        <div class="image-container fade-in">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+                <defs>
+                    <radialGradient id="asteroid-g" cx="40%" cy="40%" r="50%">
+                        <stop offset="0%" stop-color="#8a7a6a"/>
+                        <stop offset="50%" stop-color="#5a4a3a"/>
+                        <stop offset="100%" stop-color="#3a2a1a"/>
+                    </radialGradient>
+                    <radialGradient id="thruster" cx="50%" cy="0%" r="80%">
+                        <stop offset="0%" stop-color="#88ccff"/>
+                        <stop offset="100%" stop-color="#88ccff" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <rect width="600" height="400" fill="#060612"/>
+                <!-- Stars -->
+                <circle cx="30" cy="50" r="1" fill="#fff" opacity="0.7"/><circle cx="120" cy="20" r="0.8" fill="#fff" opacity="0.5"/>
+                <circle cx="200" cy="90" r="1.2" fill="#fff" opacity="0.6"/><circle cx="350" cy="30" r="1" fill="#fff" opacity="0.8"/>
+                <circle cx="500" cy="60" r="0.8" fill="#fff" opacity="0.4"/><circle cx="570" cy="150" r="1" fill="#fff" opacity="0.6"/>
+                <circle cx="50" cy="300" r="1" fill="#fff" opacity="0.5"/><circle cx="550" cy="350" r="1.2" fill="#fff" opacity="0.3"/>
+                <circle cx="90" cy="200" r="0.6" fill="#fff" opacity="0.7"/><circle cx="480" cy="250" r="0.8" fill="#fff" opacity="0.5"/>
+                <!-- Asteroid -->
+                <ellipse cx="300" cy="210" rx="140" ry="110" fill="url(#asteroid-g)"/>
+                <!-- Craters -->
+                <ellipse cx="260" cy="180" rx="25" ry="20" fill="#4a3a2a" opacity="0.5"/>
+                <ellipse cx="340" cy="240" rx="18" ry="14" fill="#4a3a2a" opacity="0.4"/>
+                <ellipse cx="310" cy="160" rx="12" ry="10" fill="#4a3a2a" opacity="0.3"/>
+                <ellipse cx="250" cy="240" rx="15" ry="12" fill="#4a3a2a" opacity="0.4"/>
+                <!-- Surface texture -->
+                <circle cx="280" cy="200" r="5" fill="#6a5a4a" opacity="0.3"/>
+                <circle cx="350" cy="190" r="8" fill="#6a5a4a" opacity="0.2"/>
+                <circle cx="270" cy="250" r="6" fill="#6a5a4a" opacity="0.3"/>
+                <!-- Gold/mineral veins -->
+                <path d="M240 190 Q260 185 280 195 Q290 200 300 195" fill="none" stroke="#d4a030" stroke-width="1.5" opacity="0.6"/>
+                <path d="M310 220 Q330 215 350 225" fill="none" stroke="#d4a030" stroke-width="1" opacity="0.5"/>
+                <circle cx="275" cy="195" r="3" fill="#d4a030" opacity="0.4"/>
+                <circle cx="340" cy="220" r="2" fill="#d4a030" opacity="0.4"/>
+                <!-- Mining spacecraft -->
+                <g transform="translate(140,120)">
+                    <!-- Body -->
+                    <rect x="0" y="10" width="50" height="20" rx="4" fill="#8888aa" stroke="#aaaacc" stroke-width="1"/>
+                    <!-- Cockpit -->
+                    <ellipse cx="50" cy="20" rx="10" ry="12" fill="#556688" stroke="#8888aa" stroke-width="1"/>
+                    <!-- Mining arm -->
+                    <line x1="25" y1="30" x2="40" y2="60" stroke="#aaaacc" stroke-width="2.5"/>
+                    <line x1="40" y1="60" x2="55" y2="80" stroke="#aaaacc" stroke-width="2"/>
+                    <circle cx="55" cy="82" r="4" fill="#ff6644" opacity="0.8"/>
+                    <circle cx="55" cy="82" r="7" fill="#ff6644" opacity="0.2"/>
+                    <!-- Thruster -->
+                    <ellipse cx="-5" cy="20" rx="8" ry="5" fill="url(#thruster)" opacity="0.6"/>
+                </g>
+                <!-- Ore processing facility -->
+                <g transform="translate(400,130)">
+                    <rect x="0" y="0" width="60" height="35" rx="5" fill="#777799" stroke="#9999bb" stroke-width="1"/>
+                    <rect x="10" y="5" width="15" height="10" rx="2" fill="#445566"/>
+                    <rect x="35" y="5" width="15" height="10" rx="2" fill="#445566"/>
+                    <circle cx="30" cy="28" r="3" fill="#44ff88" opacity="0.6"/>
+                    <!-- Robotic arm -->
+                    <line x1="30" y1="35" x2="20" y2="65" stroke="#9999bb" stroke-width="2"/>
+                    <line x1="20" y1="65" x2="30" y2="85" stroke="#9999bb" stroke-width="1.5"/>
+                    <!-- Solar panels -->
+                    <rect x="-25" y="8" width="20" height="12" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5"/>
+                    <rect x="65" y="8" width="20" height="12" rx="1" fill="#2244aa" stroke="#4466cc" stroke-width="0.5"/>
+                </g>
+                <!-- Particle debris -->
+                <circle cx="190" cy="160" r="2" fill="#8a7a6a" opacity="0.5"/>
+                <circle cx="170" cy="145" r="1.5" fill="#8a7a6a" opacity="0.4"/>
+                <circle cx="195" cy="175" r="1" fill="#8a7a6a" opacity="0.3"/>
+                <!-- Distant sun -->
+                <circle cx="80" cy="60" r="12" fill="#fff8d0" opacity="0.4"/>
+                <circle cx="80" cy="60" r="18" fill="#fff8d0" opacity="0.1"/>
+                <text x="300" y="380" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#8a7a6a" opacity="0.5">Asteroid Mining Operation — Deep Space Concept</text>
+            </svg>
+        </div>
+        <div class="fade-in">
+            <h2 class="slide-title glow-text">Asteroid Mining</h2>
+            <p class="slide-desc">The asteroid belt holds trillions of dollars in rare earth metals, platinum group elements, and water ice. Companies are developing robotic mining spacecraft to extract these resources, which could fuel deep-space missions and supply Earth with critical materials for electronics and green energy technology.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">$100T+</div>
+                    <div class="stat-label">Estimated asteroid belt value</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">16 Psyche</div>
+                    <div class="stat-label">First target asteroid</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">H&#8322;O</div>
+                    <div class="stat-label">Water for rocket fuel</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2040s</div>
+                    <div class="stat-label">First commercial extraction</div>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2029</div>
+                    <div class="timeline-text">NASA Psyche mission arrives at metallic asteroid</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2035</div>
+                    <div class="timeline-text">First robotic prospecting missions to near-Earth asteroids</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2042</div>
+                    <div class="timeline-text">First commercial extraction of platinum-group metals</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2050</div>
+                    <div class="timeline-text">Space-based resource economy exceeds $500B annually</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 4: DEEP SPACE OBSERVATORIES ===== -->
+<section class="slide" id="slide-4">
+    <div class="slide-inner">
+        <div class="image-container fade-in">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+                <defs>
+                    <radialGradient id="nebula1" cx="70%" cy="30%" r="50%">
+                        <stop offset="0%" stop-color="#6a2080" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#6a2080" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="nebula2" cx="20%" cy="60%" r="40%">
+                        <stop offset="0%" stop-color="#204080" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#204080" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="mirror-g" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#aaccff"/>
+                        <stop offset="50%" stop-color="#6688bb"/>
+                        <stop offset="100%" stop-color="#334466"/>
+                    </radialGradient>
+                </defs>
+                <rect width="600" height="400" fill="#050515"/>
+                <!-- Nebula clouds -->
+                <ellipse cx="420" cy="120" rx="150" ry="100" fill="url(#nebula1)"/>
+                <ellipse cx="120" cy="250" rx="120" ry="80" fill="url(#nebula2)"/>
+                <!-- Stars -->
+                <circle cx="50" cy="30" r="1.5" fill="#fff" opacity="0.8"/>
+                <circle cx="150" cy="80" r="1" fill="#aaddff" opacity="0.6"/>
+                <circle cx="400" cy="50" r="1.2" fill="#ffddaa" opacity="0.7"/>
+                <circle cx="520" cy="90" r="0.8" fill="#fff" opacity="0.5"/>
+                <circle cx="80" cy="180" r="1" fill="#fff" opacity="0.6"/>
+                <circle cx="550" cy="200" r="1.5" fill="#aaddff" opacity="0.4"/>
+                <circle cx="30" cy="350" r="0.8" fill="#fff" opacity="0.7"/>
+                <circle cx="480" cy="320" r="1" fill="#ffccaa" opacity="0.5"/>
+                <circle cx="200" cy="370" r="1.2" fill="#fff" opacity="0.3"/>
+                <circle cx="350" cy="350" r="0.8" fill="#aaddff" opacity="0.6"/>
+                <circle cx="100" cy="120" r="0.6" fill="#fff" opacity="0.5"/>
+                <circle cx="500" cy="150" r="1" fill="#fff" opacity="0.4"/>
+                <!-- Distant galaxy -->
+                <ellipse cx="480" cy="100" rx="20" ry="8" fill="#8866aa" opacity="0.3" transform="rotate(-20,480,100)"/>
+                <!-- Telescope main mirror -->
+                <ellipse cx="300" cy="200" rx="70" ry="70" fill="url(#mirror-g)" opacity="0.6"/>
+                <ellipse cx="300" cy="200" rx="70" ry="70" fill="none" stroke="#8ab4f8" stroke-width="1"/>
+                <!-- Mirror segments (hexagonal pattern) -->
+                <polygon points="300,145 330,162 330,188 300,205 270,188 270,162" fill="none" stroke="#aaccee" stroke-width="0.5" opacity="0.6"/>
+                <polygon points="300,145 315,153 315,170 300,178 285,170 285,153" fill="none" stroke="#aaccee" stroke-width="0.5" opacity="0.4"/>
+                <polygon points="335,170 355,180 355,200 335,210 315,200 315,180" fill="none" stroke="#aaccee" stroke-width="0.5" opacity="0.4"/>
+                <polygon points="265,170 285,180 285,200 265,210 245,200 245,180" fill="none" stroke="#aaccee" stroke-width="0.5" opacity="0.4"/>
+                <polygon points="300,205 320,215 320,235 300,245 280,235 280,215" fill="none" stroke="#aaccee" stroke-width="0.5" opacity="0.4"/>
+                <!-- Support struts -->
+                <line x1="300" y1="130" x2="300" y2="115" stroke="#8888aa" stroke-width="2"/>
+                <line x1="230" y1="200" x2="210" y2="200" stroke="#8888aa" stroke-width="2"/>
+                <line x1="370" y1="200" x2="390" y2="200" stroke="#8888aa" stroke-width="2"/>
+                <!-- Sunshield -->
+                <path d="M200 290 L300 270 L400 290 L420 310 L180 310Z" fill="#334" stroke="#556" stroke-width="1" opacity="0.7"/>
+                <path d="M195 310 L300 290 L405 310 L425 330 L175 330Z" fill="#2a2a3a" stroke="#444" stroke-width="1" opacity="0.6"/>
+                <path d="M190 330 L300 310 L410 330 L430 350 L170 350Z" fill="#222233" stroke="#3a3a4a" stroke-width="1" opacity="0.5"/>
+                <!-- Antenna -->
+                <line x1="300" y1="115" x2="300" y2="90" stroke="#9999bb" stroke-width="1.5"/>
+                <circle cx="300" cy="88" r="4" fill="none" stroke="#9999bb" stroke-width="1"/>
+                <!-- Solar array wings -->
+                <rect x="140" y="185" width="55" height="28" rx="2" fill="#223388" stroke="#4466aa" stroke-width="0.5"/>
+                <rect x="405" y="185" width="55" height="28" rx="2" fill="#223388" stroke="#4466aa" stroke-width="0.5"/>
+                <!-- Grid lines on solar panels -->
+                <line x1="155" y1="185" x2="155" y2="213" stroke="#3355aa" stroke-width="0.3"/>
+                <line x1="170" y1="185" x2="170" y2="213" stroke="#3355aa" stroke-width="0.3"/>
+                <line x1="180" y1="185" x2="180" y2="213" stroke="#3355aa" stroke-width="0.3"/>
+                <line x1="420" y1="185" x2="420" y2="213" stroke="#3355aa" stroke-width="0.3"/>
+                <line x1="435" y1="185" x2="435" y2="213" stroke="#3355aa" stroke-width="0.3"/>
+                <line x1="445" y1="185" x2="445" y2="213" stroke="#3355aa" stroke-width="0.3"/>
+                <text x="300" y="385" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6666aa" opacity="0.5">Next-Generation Space Observatory — L2 Orbit Concept</text>
+            </svg>
+        </div>
+        <div class="fade-in">
+            <h2 class="slide-title glow-text">Deep Space Observatories</h2>
+            <p class="slide-desc">Building on the revolutionary success of JWST, next-generation space telescopes will feature even larger segmented mirrors, advanced coronagraphs for direct exoplanet imaging, and gravitational wave detectors. These observatories will map dark matter, characterize potentially habitable exoplanet atmospheres, and peer deeper into cosmic history than ever before.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">25m+</div>
+                    <div class="stat-label">Next-gen mirror diameter</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">10,000+</div>
+                    <div class="stat-label">Exoplanets to characterize</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$20B</div>
+                    <div class="stat-label">Flagship mission budget</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">L2</div>
+                    <div class="stat-label">Lagrange point orbit</div>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2027</div>
+                    <div class="timeline-text">Nancy Grace Roman Space Telescope launches</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2032</div>
+                    <div class="timeline-text">Habitable Worlds Observatory enters development</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2040</div>
+                    <div class="timeline-text">First direct images of Earth-like exoplanet atmospheres</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2045</div>
+                    <div class="timeline-text">Space-based gravitational wave observatory operational (LISA)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 5: INTERSTELLAR PROBES ===== -->
+<section class="slide" id="slide-5">
+    <div class="slide-inner">
+        <div class="image-container fade-in">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+                <defs>
+                    <radialGradient id="sail-g" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="rgba(200,220,255,0.4)"/>
+                        <stop offset="100%" stop-color="rgba(100,150,255,0.05)"/>
+                    </radialGradient>
+                    <linearGradient id="drive-glow" x1="1" y1="0.5" x2="0" y2="0.5">
+                        <stop offset="0%" stop-color="#88ddff"/>
+                        <stop offset="40%" stop-color="#4488ff" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#4488ff" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="400" fill="#030310"/>
+                <!-- Streaking stars (motion effect) -->
+                <line x1="0" y1="50" x2="80" y2="50" stroke="#fff" stroke-width="0.5" opacity="0.3"/>
+                <line x1="0" y1="120" x2="120" y2="120" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+                <line x1="0" y1="200" x2="100" y2="200" stroke="#fff" stroke-width="0.5" opacity="0.25"/>
+                <line x1="0" y1="280" x2="90" y2="280" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+                <line x1="0" y1="350" x2="110" y2="350" stroke="#fff" stroke-width="0.3" opacity="0.15"/>
+                <line x1="0" y1="30" x2="60" y2="30" stroke="#aaddff" stroke-width="0.3" opacity="0.2"/>
+                <line x1="0" y1="160" x2="70" y2="160" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+                <line x1="0" y1="310" x2="85" y2="310" stroke="#aaddff" stroke-width="0.3" opacity="0.15"/>
+                <line x1="0" y1="380" x2="95" y2="380" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+                <!-- Fixed stars (distant) -->
+                <circle cx="200" cy="40" r="1.5" fill="#fff" opacity="0.4"/>
+                <circle cx="350" cy="80" r="1" fill="#aaddff" opacity="0.3"/>
+                <circle cx="500" cy="150" r="1.2" fill="#fff" opacity="0.3"/>
+                <circle cx="250" cy="350" r="0.8" fill="#ffddaa" opacity="0.4"/>
+                <circle cx="450" cy="300" r="1" fill="#fff" opacity="0.3"/>
+                <!-- Distant star (destination) -->
+                <circle cx="550" cy="200" r="3" fill="#ffe8c0"/>
+                <circle cx="550" cy="200" r="8" fill="#ffe8c0" opacity="0.15"/>
+                <circle cx="550" cy="200" r="15" fill="#ffe8c0" opacity="0.05"/>
+                <!-- Solar sail -->
+                <polygon points="340,100 420,200 340,300 330,200" fill="url(#sail-g)" stroke="#8ab4f8" stroke-width="0.5" opacity="0.7"/>
+                <!-- Sail structure lines -->
+                <line x1="335" y1="200" x2="420" y2="200" stroke="#8ab4f8" stroke-width="0.3" opacity="0.4"/>
+                <line x1="340" y1="100" x2="340" y2="300" stroke="#8ab4f8" stroke-width="0.3" opacity="0.4"/>
+                <!-- Probe body -->
+                <rect x="290" y="188" width="45" height="24" rx="6" fill="#8888aa" stroke="#aaaacc" stroke-width="1"/>
+                <!-- Antenna dish -->
+                <path d="M290 195 Q275 200 290 210" fill="none" stroke="#aaaacc" stroke-width="1.5"/>
+                <line x1="290" y1="200" x2="275" y2="200" stroke="#aaaacc" stroke-width="1"/>
+                <!-- Engine glow -->
+                <ellipse cx="265" cy="200" rx="25" ry="12" fill="url(#drive-glow)" opacity="0.7"/>
+                <ellipse cx="255" cy="200" rx="15" ry="7" fill="#aaddff" opacity="0.3"/>
+                <!-- Instrument boom -->
+                <line x1="335" y1="195" x2="350" y2="180" stroke="#9999bb" stroke-width="1"/>
+                <circle cx="351" cy="179" r="2" fill="#44ff88" opacity="0.6"/>
+                <!-- Probe details -->
+                <rect x="300" y="192" width="8" height="5" rx="1" fill="#445566"/>
+                <rect x="312" y="192" width="8" height="5" rx="1" fill="#445566"/>
+                <circle cx="325" cy="200" r="2" fill="#ff6644" opacity="0.6"/>
+                <!-- Scale indicator -->
+                <text x="300" y="380" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5566aa" opacity="0.5">Interstellar Probe with Solar Sail — Beyond the Heliosphere</text>
+            </svg>
+        </div>
+        <div class="fade-in">
+            <h2 class="slide-title glow-text">Interstellar Probes</h2>
+            <p class="slide-desc">Pushing beyond our solar system, projects like Breakthrough Starshot aim to send gram-scale probes to Alpha Centauri at 20% the speed of light using laser-propelled solar sails. Meanwhile, next-generation interstellar probes will build on the Voyager legacy with advanced fusion or solar sail propulsion for deep space exploration.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">20%c</div>
+                    <div class="stat-label">Target speed (light speed)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4.37 ly</div>
+                    <div class="stat-label">Distance to Alpha Centauri</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">~20 yr</div>
+                    <div class="stat-label">Travel time at 20% c</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$10B+</div>
+                    <div class="stat-label">Breakthrough Starshot budget</div>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2030</div>
+                    <div class="timeline-text">Interstellar probe mission concept selected by NASA</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2038</div>
+                    <div class="timeline-text">Breakthrough Starshot prototype laser array tested</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2045</div>
+                    <div class="timeline-text">First interstellar probe launched toward Alpha Centauri</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2065</div>
+                    <div class="timeline-text">Probe reaches Alpha Centauri, transmits first data</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 6: REVENUE CHART ===== -->
+<section class="slide" id="slide-6">
+    <div class="slide-inner" style="grid-template-columns:1fr;">
+        <div class="fade-in" style="text-align:center;">
+            <h2 class="slide-title glow-text" style="text-align:center;">Projected Space Industry Revenue 2026&ndash;2035</h2>
+            <p class="slide-desc" style="max-width:700px;margin:0 auto 24px;">The global space economy is on an exponential growth trajectory, driven by satellite services, launch vehicles, space tourism, and emerging industries like orbital manufacturing and asteroid mining.</p>
+        </div>
+        <div class="chart-container fade-in">
+            <div class="chart-wrapper">
+                <div class="bar-chart" id="revenue-chart">
+                    <span class="y-axis-label">Revenue (Billions USD)</span>
+                </div>
+            </div>
+            <div class="stats-grid" style="max-width:600px;margin:20px auto 0;">
+                <div class="stat-card">
+                    <div class="stat-value">267%</div>
+                    <div class="stat-label">Growth 2026-2035</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$1.65T</div>
+                    <div class="stat-label">Projected 2035 revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15.6%</div>
+                    <div class="stat-label">Avg. annual growth rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$8.2T</div>
+                    <div class="stat-label">Cumulative 10-yr revenue</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 7: PORTFOLIO REPORT ===== -->
+<section class="slide" id="slide-7">
+    <div class="slide-inner" style="grid-template-columns:1fr;">
+        <div class="fade-in" style="text-align:center;">
+            <h2 class="slide-title glow-text" style="text-align:center;">Portfolio Report: Space Exploration 2026&ndash;2050</h2>
+            <p class="slide-desc" style="max-width:700px;margin:0 auto 24px;">A comprehensive overview of the five pillars shaping humanity's spacefaring future, from orbital infrastructure to interstellar ambitions.</p>
+        </div>
+        <div class="portfolio-grid fade-in">
+            <div class="portfolio-card">
+                <h3>Next-Gen Orbital Habitats</h3>
+                <p>Commercial stations replacing the ISS will host research, manufacturing, and tourism. Axiom and Orbital Reef lead the charge with modular designs supporting 50+ crew.</p>
+                <div style="margin-top:10px;font-size:0.8rem;color:#a855f7;">Investment: $180B by 2035</div>
+            </div>
+            <div class="portfolio-card">
+                <h3>Mars Colonization</h3>
+                <p>SpaceX Starship and NASA Artemis are building the path to Mars. First crewed landing ~2035, with permanent biodome settlements and ISRU systems by the 2040s.</p>
+                <div style="margin-top:10px;font-size:0.8rem;color:#a855f7;">Investment: $1.2T by 2045</div>
+            </div>
+            <div class="portfolio-card">
+                <h3>Asteroid Mining</h3>
+                <p>Robotic spacecraft will extract platinum-group metals and water from near-Earth asteroids. The asteroid belt holds over $100 trillion in untapped mineral wealth.</p>
+                <div style="margin-top:10px;font-size:0.8rem;color:#a855f7;">Market: $500B+ annually by 2050</div>
+            </div>
+            <div class="portfolio-card">
+                <h3>Deep Space Observatories</h3>
+                <p>Next-gen telescopes with 25m+ mirrors will directly image exoplanet atmospheres, map dark matter, and detect biosignatures on potentially habitable worlds.</p>
+                <div style="margin-top:10px;font-size:0.8rem;color:#a855f7;">Budget: $20B flagship missions</div>
+            </div>
+            <div class="portfolio-card">
+                <h3>Interstellar Probes</h3>
+                <p>Breakthrough Starshot and advanced propulsion research aim to send probes to Alpha Centauri at 20% light speed, reaching our nearest stellar neighbor by ~2065.</p>
+                <div style="margin-top:10px;font-size:0.8rem;color:#a855f7;">Budget: $10B+ development</div>
+            </div>
+        </div>
+        <div class="fade-in" style="text-align:center;margin-top:30px;">
+            <div class="chart-wrapper" style="max-width:700px;margin:0 auto;">
+                <div class="chart-title">10-Year Revenue Forecast Summary</div>
+                <div class="bar-chart" id="portfolio-chart" style="height:180px;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    'use strict';
+
+    // ===== STAR FIELD =====
+    var starField = document.getElementById('star-field');
+    for (var i = 0; i < 120; i++) {
+        var star = document.createElement('div');
+        star.className = 'star';
+        var size = Math.random() * 2 + 0.5;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--dur', (Math.random() * 4 + 2) + 's');
+        star.style.setProperty('--min-o', (Math.random() * 0.2 + 0.1).toString());
+        star.style.setProperty('--max-o', (Math.random() * 0.5 + 0.4).toString());
+        star.style.animationDelay = (Math.random() * 4) + 's';
+        starField.appendChild(star);
+    }
+
+    // ===== CHART DATA =====
+    var chartData = {
+        labels: ['2026','2027','2028','2029','2030','2031','2032','2033','2034','2035'],
+        values: [450, 510, 580, 670, 780, 900, 1050, 1220, 1420, 1650]
+    };
+    var maxVal = 1650;
+    var colors = [
+        '#4a6cf7','#5570f7','#6074f7','#6b78f7',
+        '#7a6cf7','#8a60f7','#9a55f7','#a855f7',
+        '#b04af0','#b840e8'
+    ];
+
+    function buildChart(containerId) {
+        var container = document.getElementById(containerId);
+        if (!container) return;
+        var isSmall = containerId === 'portfolio-chart';
+        chartData.labels.forEach(function(label, idx) {
+            var group = document.createElement('div');
+            group.className = 'bar-group';
+            var valEl = document.createElement('div');
+            valEl.className = 'bar-value';
+            valEl.textContent = '$' + chartData.values[idx] + 'B';
+            var bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.background = 'linear-gradient(to top, ' + colors[idx] + ', ' + colors[idx] + '88)';
+            bar.style.height = '0px';
+            bar.dataset.targetHeight = ((chartData.values[idx] / maxVal) * (isSmall ? 150 : 270)) + 'px';
+            var labelEl = document.createElement('div');
+            labelEl.className = 'bar-label';
+            labelEl.textContent = label;
+            group.appendChild(valEl);
+            group.appendChild(bar);
+            group.appendChild(labelEl);
+            container.appendChild(group);
+        });
+    }
+    buildChart('revenue-chart');
+    buildChart('portfolio-chart');
+
+    // ===== SLIDE NAVIGATION =====
+    var slides = document.querySelectorAll('.slide');
+    var dots = document.querySelectorAll('.nav-dot');
+    var progressBar = document.getElementById('progress-bar');
+    var totalSlides = slides.length;
+
+    function updateActiveDot(index) {
+        dots.forEach(function(dot, i) {
+            dot.classList.toggle('active', i === index);
+        });
+    }
+
+    function updateProgress(index) {
+        var pct = (index / (totalSlides - 1)) * 100;
+        progressBar.style.width = pct + '%';
+    }
+
+    function getCurrentSlideIndex() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var winH = window.innerHeight;
+        return Math.round(scrollTop / winH);
+    }
+
+    // Dot click navigation
+    dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+            var idx = parseInt(this.dataset.slide);
+            slides[idx].scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        var current = getCurrentSlideIndex();
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (current < totalSlides - 1) {
+                slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (current > 0) {
+                slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+
+    // Scroll listener for progress and dots
+    var scrollTimeout;
+    window.addEventListener('scroll', function() {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(function() {
+            var idx = getCurrentSlideIndex();
+            updateActiveDot(idx);
+            updateProgress(idx);
+        }, 50);
+    });
+
+    // ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+    var observerOptions = { threshold: 0.15, rootMargin: '0px' };
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                // Animate chart bars when visible
+                var bars = entry.target.querySelectorAll('.bar');
+                bars.forEach(function(bar, i) {
+                    setTimeout(function() {
+                        bar.style.height = bar.dataset.targetHeight;
+                    }, i * 80);
+                });
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(function(el) {
+        observer.observe(el);
+    });
+
+    // Initial state
+    updateActiveDot(0);
+    updateProgress(0);
+})();
+</script>
+
+</body>
+</html>
