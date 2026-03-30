@@ -14,3 +14,7 @@
 ## Task 1.qa.1: Fix QA issues in phase Build Space Exploration Presentation
 **Status**: in_progress
 **Summary**: You've hit your limit · resets 7am (UTC)
+
+## Task 1.final.1: Fix final validation issues
+**Status**: in_progress
+**Summary**: You've hit your limit · resets 7am (UTC)
